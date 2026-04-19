@@ -4,14 +4,23 @@ import { motion } from 'framer-motion';
 export default function Hero() {
   return (
     <div className="relative h-screen w-full flex flex-col md:flex-row bg-black text-white">
-      {/* Left side Image */}
-      <div className="w-full md:w-1/2 h-[50vh] md:h-full relative">
-        <img 
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-          alt="High fashion portrait" 
-          className="absolute inset-0 w-full h-full object-cover"
+      {/* Left side Abstract Animation instead of Image */}
+      <div className="w-full md:w-1/2 h-[50vh] md:h-full relative overflow-hidden bg-black flex items-center justify-center border-r border-gray-900">
+        <motion.div
+           initial={{ opacity: 0, scale: 0.8 }}
+           animate={{ opacity: 0.4, scale: 1.1 }}
+           transition={{ duration: 6, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+           className="absolute w-[150%] h-[150%] bg-gradient-to-tr from-gray-900 via-black to-zinc-900 blur-3xl rounded-full"
         />
-        <div className="absolute inset-0 bg-black bg-opacity-10"></div>
+        <motion.div
+          initial={{ opacity: 0, letterSpacing: '0em' }}
+          animate={{ opacity: 0.1, letterSpacing: '0.3em' }}
+          transition={{ duration: 3, delay: 0.5, ease: "easeOut" }}
+        >
+           <h1 className="text-[12vh] md:text-[8vw] font-serif text-white select-none pointer-events-none uppercase" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
+             Vantage
+           </h1>
+        </motion.div>
       </div>
 
       {/* Right side Text */}
